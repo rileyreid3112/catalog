@@ -3,13 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Project & Resource Catalog | GitHub Pages Showcase</title>
+    <title>Video Archive Catalog | Instant Video Directory</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts: Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <!-- Lucide Icons -->
     <script src="https://unpkg.com/lucide@latest"></script>
     <script>
@@ -21,19 +21,16 @@
                         sans: ['Inter', 'sans-serif'],
                     },
                     colors: {
-                        slate: {
-                            800: '#141926',
-                            850: '#0d111b',
-                            900: '#090c14',
-                            950: '#04060a',
+                        archive: {
+                            bg: '#04060a',
+                            panel: '#090c14',
+                            card: '#0d111b',
+                            hover: '#141a29',
+                            input: '#070910',
+                            border: '#182032',
                         }
                     }
                 }
-            }
-        }
-    </script>
-</head>
-<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-300 min-h-screen flex flex-col selection:bg-indigo-500 selection:text-white">
             }
         }
     </script>
@@ -44,14 +41,14 @@
             height: 8px;
         }
         ::-webkit-scrollbar-track {
-            background: #0d1017;
+            background: #04060a;
         }
         ::-webkit-scrollbar-thumb {
-            background: #283147;
+            background: #1e273d;
             border-radius: 9999px;
         }
         ::-webkit-scrollbar-thumb:hover {
-            background: #3b4766;
+            background: #2f3d5e;
         }
     </style>
 </head>
@@ -62,20 +59,20 @@
         <div class="max-w-[1600px] mx-auto px-4 sm:px-6 py-4">
             <!-- Top Row: Brand Logo + Stat Pills -->
             <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-                <!-- Brand Title -->
-                <div class="flex items-center gap-3.5">
-                    <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-orange-500 to-amber-500 flex items-center justify-center text-white shadow-lg shadow-orange-500/20 shrink-0">
+                <!-- Brand Title (Clickable to reload/reset to the main first page) -->
+                <a href="./" id="brand-home-link" class="flex items-center gap-3.5 group cursor-pointer focus:outline-none">
+                    <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-orange-500 to-amber-500 flex items-center justify-center text-white shadow-lg shadow-orange-500/20 shrink-0 group-hover:scale-105 transition-transform">
                         <i data-lucide="play" class="w-5 h-5 fill-current ml-0.5"></i>
                     </div>
                     <div>
-                        <h1 class="text-lg sm:text-xl font-extrabold tracking-tight text-white uppercase leading-tight">
+                        <h1 class="text-lg sm:text-xl font-extrabold tracking-tight text-white group-hover:text-amber-400 transition-colors uppercase leading-tight">
                             VIDEO ARCHIVE CATALOG
                         </h1>
                         <p class="text-xs text-slate-400 font-medium">
                             Complete Catalog & Instant Video Directory
                         </p>
                     </div>
-                </div>
+                </a>
 
                 <!-- Right Stat Badges (Total Videos, Updated, Added Last 24h) -->
                 <div class="flex flex-wrap items-center gap-2.5 text-xs">
@@ -90,7 +87,7 @@
                     <div class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-archive-card border border-archive-border">
                         <i data-lucide="calendar" class="w-3.5 h-3.5 text-slate-400"></i>
                         <span class="text-slate-400">Updated:</span>
-                        <span id="stat-updated-date" class="font-bold text-amber-400">2026-12-03</span>
+                        <span id="stat-updated-date" class="font-bold text-amber-400">2026-12-04</span>
                     </div>
 
                     <!-- Added Last 24h Highlight Badge -->
@@ -103,38 +100,18 @@
             </div>
 
             <!-- Action Pill Buttons Row -->
-            <div class="mt-4 pt-3 border-t border-archive-border/60 flex flex-col items-center gap-2.5">
-                <div class="flex flex-wrap items-center justify-center gap-2.5">
-                    <button data-quick-category="BG & Group" class="quick-pill inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-archive-card hover:bg-archive-hover border border-archive-border text-xs font-semibold text-slate-200 transition-all">
-                        <i data-lucide="star" class="w-3.5 h-3.5 text-slate-300 fill-current"></i>
-                        <span id="pill-bg-label">BG & Group Thread (#0)</span>
-                    </button>
+            <div class="mt-4 pt-3 border-t border-archive-border/60 flex flex-wrap items-center justify-center gap-2.5">
+                <button id="support-btn" class="inline-flex items-center gap-2 px-5 py-2 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-slate-950 text-xs font-extrabold shadow-lg shadow-amber-500/20 transition-all">
+                    <i data-lucide="heart" class="w-3.5 h-3.5 fill-current"></i>
+                    <span>Support Me</span>
+                </button>
 
-                    <button id="support-btn" class="inline-flex items-center gap-2 px-5 py-2 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-slate-950 text-xs font-extrabold shadow-lg shadow-amber-500/20 transition-all">
-                        <i data-lucide="heart" class="w-3.5 h-3.5 fill-current"></i>
-                        <span>Support Me</span>
-                    </button>
-
-                    <button id="request-btn" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-emerald-950/80 hover:bg-emerald-900/80 border border-emerald-500/40 text-emerald-300 text-xs font-semibold transition-all">
-                        <i data-lucide="sparkles" class="w-3.5 h-3.5 text-emerald-400"></i>
-                        <span>Request & Report Portal</span>
-                        <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
-                    </button>
-
-                    <button id="upload-btn" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-indigo-950/80 hover:bg-indigo-900/80 border border-indigo-500/40 text-indigo-200 text-xs font-semibold transition-all">
-                        <i data-lucide="film" class="w-3.5 h-3.5 text-indigo-400"></i>
-                        <span>Upload Videos & Start Earning</span>
-                        <span class="px-1.5 py-0.5 rounded bg-amber-400 text-slate-950 text-[10px] font-extrabold">EARN $$$</span>
-                        <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
-                    </button>
-                </div>
-
-                <div>
-                    <button data-quick-category="Solo / Non-BG" class="quick-pill inline-flex items-center gap-2 px-4 py-1.5 rounded-xl bg-archive-card hover:bg-archive-hover border border-archive-border text-xs font-semibold text-slate-300 transition-all">
-                        <span class="text-slate-400">&#9830;</span>
-                        <span id="pill-solo-label">Sharing Video Thread (#0)</span>
-                    </button>
-                </div>
+                <button id="upload-btn" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-indigo-950/80 hover:bg-indigo-900/80 border border-indigo-500/40 text-indigo-200 text-xs font-semibold transition-all">
+                    <i data-lucide="film" class="w-3.5 h-3.5 text-indigo-400"></i>
+                    <span>Upload Videos & Start Earning</span>
+                    <span class="px-1.5 py-0.5 rounded bg-amber-400 text-slate-950 text-[10px] font-extrabold">EARN $$$</span>
+                    <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+                </button>
             </div>
         </div>
     </header>
@@ -203,12 +180,6 @@
                     <button data-filter="recent24h" class="filter-tab inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-archive-card hover:bg-archive-hover text-slate-300 border border-archive-border transition-all">
                         <i data-lucide="flame" class="w-3.5 h-3.5 text-orange-400 fill-current"></i>
                         <span id="tab-24h-label">Added Last 24h (0)</span>
-                    </button>
-                    <button data-filter="BG & Group" class="filter-tab px-3.5 py-2 rounded-xl text-xs font-semibold bg-archive-card hover:bg-archive-hover text-slate-300 border border-archive-border transition-all">
-                        <span id="tab-bg-label">BG & Group (#0)</span>
-                    </button>
-                    <button data-filter="Solo / Non-BG" class="filter-tab px-3.5 py-2 rounded-xl text-xs font-semibold bg-archive-card hover:bg-archive-hover text-slate-300 border border-archive-border transition-all">
-                        <span id="tab-solo-label">Solo / Non-BG (#0)</span>
                     </button>
                 </div>
             </div>
@@ -280,7 +251,7 @@
                 </div>
                 <h3 class="text-base font-bold text-white mb-1">No matching videos found</h3>
                 <p class="text-xs text-slate-400 max-w-md mx-auto mb-5">
-                    No entries matched your current search term, selected channel, or category filter.
+                    No entries matched your current search term, selected channel, or filter.
                 </p>
                 <button id="empty-reset-btn" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold transition-colors">
                     Show All Videos
@@ -291,7 +262,7 @@
 
     <!-- Video Preview & Details Modal -->
     <div id="video-modal" class="fixed inset-0 z-50 hidden overflow-y-auto" role="dialog" aria-modal="true">
-        <div id="modal-backdrop" class="fixed inset-0 bg-black/80 backdrop-blur-sm transition-opacity opacity-0"></div>
+        <div id="modal-backdrop" class="fixed inset-0 bg-black/85 backdrop-blur-sm transition-opacity opacity-0"></div>
         <div class="flex min-h-full items-center justify-center p-4">
             <div id="modal-panel" class="relative w-full max-w-2xl rounded-2xl bg-archive-panel border border-archive-border shadow-2xl overflow-hidden transform scale-95 opacity-0 transition-all">
                 <!-- Close Button -->
@@ -303,8 +274,8 @@
                 <div class="relative aspect-video w-full bg-black">
                     <img id="modal-thumb" src="" alt="" class="w-full h-full object-cover">
                     <div class="absolute bottom-3 left-4 flex items-center gap-2">
-                        <span id="modal-category" class="px-2.5 py-1 rounded-lg bg-blue-600 text-white text-xs font-bold">Category</span>
-                        <span id="modal-date" class="px-2.5 py-1 rounded-lg bg-black/75 text-amber-400 text-xs font-semibold">2026-12-03</span>
+                        <span id="modal-category" class="px-2.5 py-1 rounded-lg bg-blue-600 text-white text-xs font-bold">Archive</span>
+                        <span id="modal-date" class="px-2.5 py-1 rounded-lg bg-black/75 text-amber-400 text-xs font-semibold">2026-12-04</span>
                     </div>
                 </div>
 
@@ -371,14 +342,14 @@
             }
         }
 
-        // Sample Video Archive Catalog Items (Customize with your own entries)
+        // Video Archive Catalog Items (Add new videos via add_vidara_video.py or directly below)
         const VIDEO_CATALOG = [
             {
                 id: 'vid-C7bJprSCVLe5',
                 channel: 'GirlsDoPorn',
                 alias: 'GirlsDoPorn',
                 title: 'GirlsDoPorn - E346 - Camilla Leon',
-                category: 'Solo / Non-BG',
+                category: 'Archive',
                 date: '2026-12-04',
                 addedLast24h: true,
                 quality: '1080p',
@@ -387,81 +358,6 @@
                 tags: ['Vidara', 'Archive', 'HD'],
                 watchUrl: 'https://vidara.so/e/C7bJprSCVLe5',
                 threadUrl: 'https://vidara.so/e/C7bJprSCVLe5'
-            },
-            {
-                id: 'vid-q9mHNrmMjgE5',
-                channel: 'archive17',
-                alias: 'archive17',
-                title: 'E149 - Bella Iannice',
-                category: 'Solo / Non-BG',
-                date: '2026-12-03',
-                addedLast24h: true,
-                quality: '1080p',
-                thumbnail: 'https://m996yefd.s1q2105.com/thumbnail/GqldJgivx2/q9mHNrmMjgE5.jpg',
-                description: 'Full archive video hosted on Vidara.',
-                tags: ['Vidara', 'Archive', 'HD'],
-                watchUrl: 'https://vidara.so/e/q9mHNrmMjgE5',
-                threadUrl: 'https://vidara.so/e/q9mHNrmMjgE5'
-            },
-            {
-                id: 'vid-101',
-                channel: 'archive17',
-                alias: 'Arch17',
-                title: 'Late Night Stream Highlights & Full Replay',
-                category: 'Solo / Non-BG',
-                date: '2026-12-03',
-                addedLast24h: true,
-                quality: '1080p',
-                thumbnail: 'https://placehold.co/640x360/090c14/fbbf24?text=Archive17+Stream',
-                description: 'Full archive capture featuring live commentary, chat highlights, and timestamped segments.',
-                tags: ['Stream', 'Archive', 'Replay'],
-                watchUrl: '#watch-vid-101',
-                threadUrl: '#thread-vid-101'
-            },
-            {
-                id: 'vid-102',
-                channel: 'Studio Pulse',
-                alias: 'Pulse',
-                title: 'Group Collab Session — Behind The Scenes',
-                category: 'BG & Group',
-                date: '2026-12-03',
-                addedLast24h: true,
-                quality: '4K',
-                thumbnail: 'https://placehold.co/640x360/090c14/60a5fa?text=Group+Collab+4K',
-                description: 'Multi-angle group session recorded in high definition with full audio mix.',
-                tags: ['Group', 'Collab', '4K'],
-                watchUrl: '#watch-vid-102',
-                threadUrl: '#thread-vid-102'
-            },
-            {
-                id: 'vid-103',
-                channel: 'archive17',
-                alias: 'Arch17',
-                title: 'Weekend Showcase & Q&A Compilation',
-                category: 'Solo / Non-BG',
-                date: '2026-12-02',
-                addedLast24h: false,
-                quality: '1080p',
-                thumbnail: 'https://placehold.co/640x360/090c14/34d399?text=Weekend+Showcase',
-                description: 'Curated highlights and community Q&A session from the weekend archive.',
-                tags: ['QA', 'Showcase', 'HD'],
-                watchUrl: '#watch-vid-103',
-                threadUrl: '#thread-vid-103'
-            },
-            {
-                id: 'vid-104',
-                channel: 'NightShift',
-                alias: 'Shift',
-                title: 'Ensemble Cast Special Episode #14',
-                category: 'BG & Group',
-                date: '2026-12-01',
-                addedLast24h: false,
-                quality: '1080p',
-                thumbnail: 'https://placehold.co/640x360/090c14/c084fc?text=Ensemble+Ep+14',
-                description: 'Special ensemble recording with full chapter index and direct mirror links.',
-                tags: ['Ensemble', 'Special', 'Archive'],
-                watchUrl: '#watch-vid-104',
-                threadUrl: '#thread-vid-104'
             }
         ];
 
@@ -470,7 +366,7 @@
             searchQuery: '',
             sidebarSearch: '',
             selectedChannel: 'ALL',
-            activeFilter: 'all', // 'all' | 'recent24h' | 'BG & Group' | 'Solo / Non-BG'
+            activeFilter: 'all', // 'all' | 'recent24h'
             sortBy: 'newest',
             sidebarSort: 'count', // 'count' | 'az'
             viewMode: '3', // 'list' | '2' | '3' | '4'
@@ -483,11 +379,7 @@
             statUpdatedDate: document.getElementById('stat-updated-date'),
             statAdded24h: document.getElementById('stat-added-24h'),
             header24hBtn: document.getElementById('header-24h-btn'),
-            pillBgLabel: document.getElementById('pill-bg-label'),
-            pillSoloLabel: document.getElementById('pill-solo-label'),
             tab24hLabel: document.getElementById('tab-24h-label'),
-            tabBgLabel: document.getElementById('tab-bg-label'),
-            tabSoloLabel: document.getElementById('tab-solo-label'),
             // Sidebar
             sidebarChannelCount: document.getElementById('sidebar-channel-count'),
             sidebarSortCount: document.getElementById('sidebar-sort-count'),
@@ -544,22 +436,14 @@
         function updateCounters() {
             const total = VIDEO_CATALOG.length;
             const recentCount = VIDEO_CATALOG.filter(v => v.addedLast24h).length;
-            const bgCount = VIDEO_CATALOG.filter(v => v.category === 'BG & Group').length;
-            const soloCount = VIDEO_CATALOG.filter(v => v.category === 'Solo / Non-BG').length;
             const uniqueChannels = new Set(VIDEO_CATALOG.map(v => v.channel)).size;
 
-            const latestDate = VIDEO_CATALOG.reduce((max, v) => v.date > max ? v.date : max, '2026-12-03');
+            const latestDate = VIDEO_CATALOG.reduce((max, v) => v.date > max ? v.date : max, '2026-12-04');
 
             el.statTotalVideos.textContent = total.toLocaleString();
             el.statUpdatedDate.textContent = latestDate;
             el.statAdded24h.textContent = `${recentCount} Videos Added (Last 24h)`;
-
-            el.pillBgLabel.textContent = `BG & Group Thread (#${bgCount})`;
-            el.pillSoloLabel.textContent = `Sharing Video Thread (#${soloCount})`;
-
             el.tab24hLabel.textContent = `Added Last 24h (${recentCount})`;
-            el.tabBgLabel.textContent = `BG & Group (#${bgCount})`;
-            el.tabSoloLabel.textContent = `Solo / Non-BG (#${soloCount})`;
 
             el.sidebarChannelCount.textContent = uniqueChannels;
             el.sidebarAllCount.textContent = total;
@@ -576,20 +460,17 @@
 
             let channels = Object.entries(countsMap).map(([name, count]) => ({ name, count }));
 
-            // Filter by sidebar input
             if (state.sidebarSearch.trim()) {
                 const q = state.sidebarSearch.toLowerCase().trim();
                 channels = channels.filter(c => c.name.toLowerCase().includes(q));
             }
 
-            // Sort channels
             if (state.sidebarSort === 'count') {
                 channels.sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
             } else {
                 channels.sort((a, b) => a.name.localeCompare(b.name));
             }
 
-            // Update "All Channels" highlight state
             if (state.selectedChannel === 'ALL') {
                 el.sidebarAllBtn.className = 'w-full flex items-center justify-between px-3 py-2.5 rounded-xl bg-amber-500/10 border border-amber-500/50 text-amber-400 text-xs font-bold mb-2 transition-all';
             } else {
@@ -633,8 +514,6 @@
                 let matchTab = true;
                 if (state.activeFilter === 'recent24h') {
                     matchTab = v.addedLast24h === true;
-                } else if (state.activeFilter !== 'all') {
-                    matchTab = v.category === state.activeFilter;
                 }
 
                 const matchQuery = !q ||
@@ -664,7 +543,6 @@
             const filtered = getFilteredVideos();
             el.resultsCounter.textContent = `Showing ${filtered.length} of ${VIDEO_CATALOG.length} matching videos`;
 
-            // Toggle Reset button visibility
             const hasActiveFilters = state.searchQuery !== '' || state.selectedChannel !== 'ALL' || state.activeFilter !== 'all';
             el.resetAllBtn.classList.toggle('hidden', !hasActiveFilters);
 
@@ -679,7 +557,6 @@
             el.emptyState.classList.add('hidden');
             el.videoGrid.classList.remove('hidden');
 
-            // Apply Grid Column Layout based on viewMode
             if (state.viewMode === 'list') {
                 el.videoGrid.className = 'mt-5 flex flex-col gap-2.5';
                 el.viewStatusLabel.textContent = 'List View Active — Compact directory rows';
@@ -711,7 +588,6 @@
                                         <span class="text-xs font-bold text-amber-400">${video.channel}</span>
                                         <span class="text-[11px] text-slate-500">&bull;</span>
                                         <span class="text-[11px] text-slate-400">${video.date}</span>
-                                        <span class="px-2 py-0.5 rounded bg-archive-panel border border-archive-border text-[10px] font-semibold text-slate-300">${video.category}</span>
                                         ${newBadge}
                                     </div>
                                     <h3 class="text-sm font-bold text-white group-hover:text-amber-400 transition-colors truncate">
@@ -736,14 +612,11 @@
                             <img src="${video.thumbnail}"
                                  alt="${video.title}"
                                  loading="lazy"
-                                 onerror="this.onerror=null;this.src='https://placehold.co/640x360/1e293b/94a3b8?text=Thumbnail+Unavailable';"
+                                 onerror="this.onerror=null;this.src='https://placehold.co/640x360/090c14/94a3b8?text=Thumbnail+Unavailable';"
                                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
                             
                             <!-- Top Overlays -->
                             <div class="absolute top-2.5 left-2.5 flex items-center gap-1.5">
-                                <span class="px-2 py-0.5 rounded bg-black/75 backdrop-blur-sm text-[11px] font-semibold text-slate-200 border border-white/10">
-                                    ${video.category}
-                                </span>
                                 ${newBadge}
                             </div>
 
@@ -794,7 +667,7 @@
         function openModal(item) {
             state.activeItem = item;
             el.modalThumb.src = item.thumbnail;
-            el.modalCategory.textContent = item.category;
+            el.modalCategory.textContent = item.category || 'Archive';
             el.modalDate.textContent = item.date;
             el.modalChannel.textContent = `${item.channel} (${item.alias})`;
             el.modalTitle.textContent = item.title;
@@ -844,9 +717,40 @@
         }
 
         /**
+         * Reset everything back to the initial first-page state
+         */
+        function resetToFirstPage() {
+            state.searchQuery = '';
+            state.sidebarSearch = '';
+            state.selectedChannel = 'ALL';
+            state.activeFilter = 'all';
+            state.sortBy = 'newest';
+            el.searchInput.value = '';
+            el.sidebarSearch.value = '';
+            el.sortSelect.value = 'newest';
+            el.clearSearch.classList.add('hidden');
+            if (!el.modal.classList.contains('hidden')) {
+                closeModal();
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            syncFilterTabs();
+            renderSidebar();
+            renderVideos();
+        }
+
+        /**
          * Initialize All UI Event Listeners
          */
         function initEvents() {
+            // Clicking "VIDEO ARCHIVE CATALOG" reloads/resets to the first page
+            document.getElementById('brand-home-link').addEventListener('click', e => {
+                e.preventDefault();
+                resetToFirstPage();
+                if (window.location.hash) {
+                    history.replaceState(null, '', window.location.pathname + window.location.search);
+                }
+            });
+
             // Main search input
             el.searchInput.addEventListener('input', e => {
                 state.searchQuery = e.target.value;
@@ -887,7 +791,7 @@
                 renderVideos();
             });
 
-            // Category filter tabs
+            // Filter tabs
             document.querySelectorAll('.filter-tab').forEach(tab => {
                 tab.addEventListener('click', () => {
                     state.activeFilter = tab.getAttribute('data-filter');
@@ -896,24 +800,15 @@
                 });
             });
 
-            // Header quick filter pills
+            // Header quick filter pill
             el.header24hBtn.addEventListener('click', () => {
                 state.activeFilter = 'recent24h';
                 syncFilterTabs();
                 renderVideos();
             });
 
-            document.querySelectorAll('.quick-pill').forEach(pill => {
-                pill.addEventListener('click', () => {
-                    state.activeFilter = pill.getAttribute('data-quick-category');
-                    syncFilterTabs();
-                    renderVideos();
-                });
-            });
-
             // Header Action Buttons Feedback
             document.getElementById('support-btn').addEventListener('click', () => showToast('Support link ready — customize URL in index.html'));
-            document.getElementById('request-btn').addEventListener('click', () => showToast('Request & Report Portal ready — customize URL in index.html'));
             document.getElementById('upload-btn').addEventListener('click', () => showToast('Upload portal ready — customize URL in index.html'));
 
             // Sort dropdown
@@ -937,18 +832,8 @@
             });
 
             // Reset buttons
-            const resetAll = () => {
-                state.searchQuery = '';
-                state.selectedChannel = 'ALL';
-                state.activeFilter = 'all';
-                el.searchInput.value = '';
-                el.clearSearch.classList.add('hidden');
-                syncFilterTabs();
-                renderSidebar();
-                renderVideos();
-            };
-            el.resetAllBtn.addEventListener('click', resetAll);
-            el.emptyResetBtn.addEventListener('click', resetAll);
+            el.resetAllBtn.addEventListener('click', resetToFirstPage);
+            el.emptyResetBtn.addEventListener('click', resetToFirstPage);
 
             // Modal controls
             el.closeModalBtn.addEventListener('click', closeModal);
