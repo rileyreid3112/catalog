@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project & Resource Catalog | GitHub Pages Showcase</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        slate: {
+                            850: '#172033',
+                            950: '#0b0f19',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-300 min-h-screen flex flex-col selection:bg-indigo-500 selection:text-white">
+
+    <!-- Top Navigation / Header -->
+    <header class="sticky top-0 z-30 bg-white/80 dark:bg-slate-900/80 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 transition-colors duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <!-- Brand / Title -->
+            <div class="flex items-center space-x-3">
+                <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center text-white shadow-md shadow-indigo-500/20">
+                    <i data-lucide="layers" class="w-5 h-5"></i>
+                </div>
+                <div>
+                    <h1 class="text-lg font-bold tracking-tight text-slate-900 dark:text-white leading-none">
+                        Showcase Catalog
+                    </h1>
+                    <span class="text-xs text-slate-500 dark:text-slate-400 font-medium">Curated Index & Archive</span>
+                </div>
+            </div>
+
+            <!-- Right Controls -->
+            <div class="flex items-center space-x-2 sm:space-x-4">
+                <!-- Item Counter Badge -->
+                <span id="item-count-badge" class="hidden sm:inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300 border border-slate-200 dark:border-slate-700">
+                    0 Items
+                </span>
+
+                <!-- GitHub Repo Link -->
+                <a href="https://github.com" target="_blank" rel="noopener noreferrer" aria-label="GitHub Repository"
+                   class="p-2 rounded-xl text-slate-600 hover:text-slate-900 hover:bg-slate-100 dark:text-slate-400 dark:hover:text-white dark:hover:bg-slate-800 transition-colors">
+                    <i data-lucide="github" class="w-5 h-5"></i>
+                </a>
+
+                <!-- Theme Toggle Button -->
+                <button id="theme-toggle" aria-label="Toggle Dark Mode"
+                        class="p-2 rounded-xl text-slate-600 hover:text-slate-900 hover:bg-slate-100 dark:text-slate-400 dark:hover:text-white dark:hover:bg-slate-800 transition-colors focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                    <i data-lucide="sun" id="sun-icon" class="w-5 h-5 hidden dark:block"></i>
+                    <i data-lucide="moon" id="moon-icon" class="w-5 h-5 block dark:hidden"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero & Filter Control Section -->
+    <section class="bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800/80 transition-colors duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+            <div class="max-w-2xl">
+                <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-indigo-50 dark:bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 text-xs font-semibold mb-4 border border-indigo-100 dark:border-indigo-500/20">
+                    <span class="w-2 h-2 rounded-full bg-indigo-500 animate-pulse"></span>
+                    <span>GitHub Pages Static Directory</span>
+                </div>
+                <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white mb-3">
+                    Explore Projects, Tools & Archives
+                </h2>
+                <p class="text-base sm:text-lg text-slate-600 dark:text-slate-400 leading-relaxed">
+                    A fast, searchable collection of web experiments, open-source utilities, design assets, and documentation hosted directly on GitHub Pages.
+                </p>
+            </div>
+
+            <!-- Search and Sort Bar -->
+            <div class="mt-8 flex flex-col sm:flex-row gap-3">
+                <!-- Live Search Input -->
+                <div class="relative flex-grow">
+                    <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
+                        <i data-lucide="search" class="w-5 h-5"></i>
+                    </div>
+                    <input type="text" id="search-input" placeholder="Search by title, tag, or description..."
+                           class="w-full pl-11 pr-10 py-3 rounded-xl bg-slate-50 dark:bg-slate-850 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all text-sm sm:text-base shadow-sm">
+                    <button id="clear-search" class="hidden absolute inset-y-0 right-0 pr-3.5 flex items-center text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
+                        <i data-lucide="x-circle" class="w-5 h-5"></i>
+                    </button>
+                </div>
+
+                <!-- Sort Dropdown -->
+                <div class="relative sm:w-48">
+                    <select id="sort-select" aria-label="Sort items"
+                            class="w-full appearance-none pl-4 pr-10 py-3 rounded-xl bg-slate-50 dark:bg-slate-850 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 text-sm sm:text-base font-medium focus:outline-none focus:ring-2 focus:ring-indigo-500 cursor-pointer shadow-sm">
+                        <option value="featured">Sort: Featured</option>
+                        <option value="newest">Sort: Newest First</option>
+                        <option value="az">Sort: A to Z</option>
+                    </select>
+                    <div class="absolute inset-y-0 right-0 pr-3.5 flex items-center pointer-events-none text-slate-400">
+                        <i data-lucide="chevron-down" class="w-4 h-4"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Category Filter Pills -->
+            <div id="category-container" class="mt-6 flex items-center gap-2 overflow-x-auto pb-2 no-scrollbar">
+                <!-- Category pills injected dynamically via JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Catalog Grid Section -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+        <!-- Active Filter Status Bar -->
+        <div id="filter-status" class="hidden mb-6 flex items-center justify-between bg-indigo-50/70 dark:bg-indigo-950/40 border border-indigo-100 dark:border-indigo-900/50 px-4 py-2.5 rounded-xl text-sm">
+            <span id="filter-status-text" class="text-slate-700 dark:text-slate-300 font-medium"></span>
+            <button id="reset-filters-btn" class="text-indigo-600 dark:text-indigo-400 hover:underline font-semibold text-xs uppercase tracking-wider">
+                Reset All
+            </button>
+        </div>
+
+        <!-- Cards Grid -->
+        <div id="catalog-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Cards injected dynamically via JS -->
+        </div>
+
+        <!-- Empty State (Hidden by default) -->
+        <div id="empty-state" class="hidden py-20 text-center">
+            <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-slate-100 dark:bg-slate-800 text-slate-400 mb-4">
+                <i data-lucide="search-x" class="w-8 h-8"></i>
+            </div>
+            <h3 class="text-lg font-semibold text-slate-900 dark:text-white mb-1">No matching items found</h3>
+            <p class="text-slate-500 dark:text-slate-400 max-w-md mx-auto text-sm mb-6">
+                We couldn't find any entries matching your current search query or category filter. Try adjusting your keywords.
+            </p>
+            <button id="empty-reset-btn" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-medium text-sm transition-colors shadow-sm">
+                Clear Search & Filters
+            </button>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 py-8 mt-auto transition-colors duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-500 dark:text-slate-400">
+            <div class="flex items-center space-x-2">
+                <span class="font-semibold text-slate-700 dark:text-slate-300">Showcase Catalog</span>
+                <span>&bull;</span>
+                <span>Built for GitHub Pages</span>
+            </div>
+            <div class="flex items-center space-x-6">
+                <button id="how-to-customize-btn" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors font-medium">
+                    How to Edit Catalog Data
+                </button>
+                <a href="https://pages.github.com/" target="_blank" rel="noopener noreferrer" class="hover:text-slate-900 dark:hover:text-white transition-colors">
+                    GitHub Pages Docs
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Detail Preview Modal -->
+    <div id="detail-modal" class="fixed inset-0 z-50 hidden overflow-y-auto" aria-labelledby="modal-title" role="dialog" aria-modal="true">
+        <!-- Backdrop -->
+        <div id="modal-backdrop" class="fixed inset-0 bg-slate-950/60 backdrop-blur-sm transition-opacity opacity-0"></div>
+
+        <!-- Modal Panel Wrapper -->
+        <div class="flex min-h-full items-center justify-center p-4 text-center sm:p-6">
+            <div id="modal-panel" class="relative transform overflow-hidden rounded-2xl bg-white dark:bg-slate-900 text-left shadow-2xl border border-slate-200 dark:border-slate-800 transition-all w-full max-w-2xl scale-95 opacity-0">
+                
+                <!-- Close Button -->
+                <button id="close-modal-btn" aria-label="Close modal"
+                        class="absolute top-4 right-4 z-10 p-2 rounded-full bg-black/40 hover:bg-black/60 text-white backdrop-blur-md transition-colors">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+
+                <!-- Modal Cover Image -->
+                <div class="relative h-56 sm:h-72 w-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
+                    <img id="modal-image" src="" alt="" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-900/80 via-transparent to-transparent"></div>
+                    <div class="absolute bottom-4 left-6 right-6 flex flex-wrap items-center gap-2">
+                        <span id="modal-category" class="px-3 py-1 rounded-full text-xs font-semibold bg-indigo-600 text-white shadow-sm">
+                            Category
+                        </span>
+                        <span id="modal-date" class="px-2.5 py-1 rounded-full text-xs font-medium bg-black/50 text-slate-200 backdrop-blur-md">
+                            2026
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Modal Content -->
+                <div class="p-6 sm:p-8">
+                    <div class="flex items-start justify-between gap-4">
+                        <h3 id="modal-title" class="text-2xl font-bold text-slate-900 dark:text-white leading-snug">
+                            Item Title
+                        </h3>
+                        <button id="copy-link-btn" title="Copy Item Share Link"
+                                class="shrink-0 inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 transition-colors">
+                            <i data-lucide="share-2" class="w-3.5 h-3.5"></i>
+                            <span id="copy-link-text">Share</span>
+                        </button>
+                    </div>
+
+                    <!-- Tags -->
+                    <div id="modal-tags" class="mt-3 flex flex-wrap gap-1.5">
+                        <!-- Tags injected dynamically -->
+                    </div>
+
+                    <!-- Full Description -->
+                    <div class="mt-5 text-slate-600 dark:text-slate-300 text-sm sm:text-base leading-relaxed space-y-3" id="modal-description">
+                        <!-- Description injected dynamically -->
+                    </div>
+
+                    <!-- Metadata / Specs Grid -->
+                    <div id="modal-meta" class="mt-6 pt-5 border-t border-slate-100 dark:border-slate-800 grid grid-cols-2 sm:grid-cols-3 gap-4 text-xs">
+                        <!-- Metadata injected dynamically -->
+                    </div>
+
+                    <!-- Action Links -->
+                    <div class="mt-7 flex flex-col sm:flex-row gap-3">
+                        <a id="modal-primary-link" href="#" target="_blank" rel="noopener noreferrer"
+                           class="flex-1 inline-flex items-center justify-center space-x-2 px-5 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm transition-colors shadow-sm shadow-indigo-500/20">
+                            <span>Open Live Project</span>
+                            <i data-lucide="external-link" class="w-4 h-4"></i>
+                        </a>
+                        <a id="modal-source-link" href="#" target="_blank" rel="noopener noreferrer"
+                           class="inline-flex items-center justify-center space-x-2 px-5 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 font-semibold text-sm transition-colors">
+                            <i data-lucide="code-2" class="w-4 h-4"></i>
+                            <span>Source / Info</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification (Replaces alert) -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="flex items-center space-x-2.5 bg-slate-900 dark:bg-white text-white dark:text-slate-900 px-4 py-3 rounded-xl shadow-lg text-sm font-medium">
+            <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 dark:text-emerald-600"></i>
+            <span id="toast-message">Link copied to clipboard!</span>
+        </div>
+    </div>
+
+    <!-- JavaScript Application Logic -->
+    <script>
+        /**
+         * ============================================================================
+         * CATALOG DATA CONFIGURATION
+         * Edit the array below to add, remove, or update items in your GitHub Pages catalog.
+         * ============================================================================
+         */
+        const CATALOG_ITEMS = [
+            {
+                id: "mashiro-archive-hub",
+                title: "Community Forum Archive",
+                category: "Archives",
+                featured: true,
+                date: "2026-10-15",
+                thumbnail: "https://placehold.co/800x450/4f46e5/ffffff?text=Community+Archive",
+                shortDescription: "Static preservation index of community threads, guides, and visual resources formatted for fast offline browsing.",
+                fullDescription: "A comprehensive static archive built for speed and preservation. Includes indexed discussion threads, searchable metadata, and lightweight client-side filtering without requiring a backend database.",
+                tags: ["Archive", "Static", "Searchable", "Documentation"],
+                version: "v2.4.0",
+                license: "MIT",
+                author: "MashiroMaintainer",
+                demoUrl: "https://github.com",
+                sourceUrl: "https://github.com"
+            },
+            {
+                id: "minimal-markdown-reader",
+                title: "Zero-Config Markdown Reader",
+                category: "Tools",
+                featured: true,
+                date: "2026-09-22",
+                thumbnail: "https://placehold.co/800x450/0ea5e9/ffffff?text=Markdown+Reader",
+                shortDescription: "Render GitHub-flavored Markdown files directly in the browser with automatic table of contents and syntax highlighting.",
+                fullDescription: "Drop any .md file URL into this client-side viewer to generate clean typography, dark mode support, and an interactive sidebar outline. Ideal for hosting lightweight wikis on GitHub Pages.",
+                tags: ["Markdown", "Utility", "Wiki", "JavaScript"],
+                version: "v1.8.2",
+                license: "MIT",
+                author: "DevToolsLab",
+                demoUrl: "https://github.com",
+                sourceUrl: "https://github.com"
+            },
+            {
+                id: "pixel-sprite-sheet-pack",
+                title: "Retro UI & Icon Pack",
+                category: "Assets",
+                featured: true,
+                date: "2026-08-30",
+                thumbnail: "https://placehold.co/800x450/8b5cf6/ffffff?text=Retro+UI+Assets",
+                shortDescription: "Crisp 16x16 and 32x32 pixel art icons, status badges, and window frames for indie web games and nostalgic dashboards.",
+                fullDescription: "Over 240 hand-crafted SVG and PNG icons inspired by classic desktop interfaces. Includes sprite sheets, CSS classes, and Figma source components ready for immediate web integration.",
+                tags: ["Pixel Art", "SVG", "Icons", "Design"],
+                version: "v3.0.0",
+                license: "CC-BY-4.0",
+                author: "PixelCraft",
+                demoUrl: "https://github.com",
+                sourceUrl: "https://github.com"
+            },
+            {
+                id: "webgl-shader-playground",
+                title: "Ambient Gradient Shaders",
+                category: "Experiments",
+                featured: false,
+                date: "2026-07-14",
+                thumbnail: "https://placehold.co/800x450/ec4899/ffffff?text=GLSL+Shaders",
+                shortDescription: "Interactive collection of 60fps WebGL mesh gradients and noise wave backgrounds with real-time uniform sliders.",
+                fullDescription: "Explore smooth, low-CPU fragment shaders designed for modern hero banners. Adjust color palettes, wave speed, and grain intensity in real time and export standalone snippet code.",
+                tags: ["WebGL", "Canvas", "Shaders", "Visuals"],
+                version: "v1.2.0",
+                license: "MIT",
+                author: "ShaderWorks",
+                demoUrl: "https://github.com",
+                sourceUrl: "https://github.com"
+            },
+            {
+                id: "json-schema-visualizer",
+                title: "JSON Tree & Diff Explorer",
+                category: "Tools",
+                featured: false,
+                date: "2026-06-05",
+                thumbnail: "https://placehold.co/800x450/10b981/ffffff?text=JSON+Explorer",
+                shortDescription: "Paste large JSON payloads to inspect nested structures, filter keys, and compare differences completely client-side.",
+                fullDescription: "Privacy-first data inspection tool. All parsing happens locally in browser memory, ensuring sensitive API responses never leave your machine. Supports instant path copying and collapsible nodes.",
+                tags: ["JSON", "Developer", "Privacy", "Parser"],
+                version: "v1.5.1",
+                license: "Apache-2.0",
+                author: "DataFlow",
+                demoUrl: "https://github.com",
+                sourceUrl: "https://github.com"
+            },
+            {
+                id: "static-gallery-template",
+                title: "Masonry Art Gallery Starter",
+                category: "Templates",
+                featured: false,
+                date: "2026-05-19",
+                thumbnail: "https://placehold.co/800x450/f59e0b/ffffff?text=Gallery+Template",
+                shortDescription: "Responsive lightbox gallery template with lazy loading, EXIF metadata display, and keyboard navigation.",
+                fullDescription: "Designed for illustrators, photographers, and collectors who want a fast, ad-free portfolio hosted on GitHub Pages. Supports tag filtering and high-resolution zoom inspection.",
+                tags: ["Template", "Gallery", "Responsive", "Portfolio"],
+                version: "v2.1.0",
+                license: "MIT",
+                author: "StudioStatic",
+                demoUrl: "https://github.com",
+                sourceUrl: "https://github.com"
+            },
+            {
+                id: "audio-synth-sequencer",
+                title: "Browser Chiptune Sequencer",
+                category: "Experiments",
+                featured: false,
+                date: "2026-04-11",
+                thumbnail: "https://placehold.co/800x450/6366f1/ffffff?text=WebAudio+Synth",
+                shortDescription: "4-channel step sequencer built on the Web Audio API with URL-encoded pattern sharing and WAV export.",
+                fullDescription: "Compose 8-bit loops directly in your browser using pulse, triangle, and noise oscillators. Patterns compress directly into the URL hash so you can bookmark or share tracks effortlessly.",
+                tags: ["WebAudio", "Music", "Synth", "Interactive"],
+                version: "v1.0.4",
+                license: "MIT",
+                author: "ToneLab",
+                demoUrl: "https://github.com",
+                sourceUrl: "https://github.com"
+            },
+            {
+                id: "gh-pages-cheatsheet",
+                title: "GitHub Pages Deployment Guide",
+                category: "Archives",
+                featured: false,
+                date: "2026-03-02",
+                thumbnail: "https://placehold.co/800x450/334155/ffffff?text=Deployment+Docs",
+                shortDescription: "Step-by-step reference for custom domains, SSL certificates, GitHub Actions workflows, and SPA routing tricks.",
+                fullDescription: "A curated reference manual covering best practices for hosting static catalogs, automating JSON index builds with GitHub Actions, and configuring custom CNAME records.",
+                tags: ["Guide", "GitHub Pages", "CI/CD", "Reference"],
+                version: "v4.0.0",
+                license: "CC0-1.0",
+                author: "DocsCollective",
+                demoUrl: "https://github.com",
+                sourceUrl: "https://github.com"
+            }
+        ];
+
+        // Application State
+        const state = {
+            searchQuery: '',
+            selectedCategory: 'All',
+            sortBy: 'featured',
+            activeModalItem: null
+        };
+
+        // DOM References
+        const elements = {
+            grid: document.getElementById('catalog-grid'),
+            categoryContainer: document.getElementById('category-container'),
+            searchInput: document.getElementById('search-input'),
+            clearSearchBtn: document.getElementById('clear-search'),
+            sortSelect: document.getElementById('sort-select'),
+            itemCountBadge: document.getElementById('item-count-badge'),
+            filterStatus: document.getElementById('filter-status'),
+            filterStatusText: document.getElementById('filter-status-text'),
+            resetFiltersBtn: document.getElementById('reset-filters-btn'),
+            emptyState: document.getElementById('empty-state'),
+            emptyResetBtn: document.getElementById('empty-reset-btn'),
+            themeToggle: document.getElementById('theme-toggle'),
+            // Modal elements
+            modal: document.getElementById('detail-modal'),
+            modalBackdrop: document.getElementById('modal-backdrop'),
+            modalPanel: document.getElementById('modal-panel'),
+            closeModalBtn: document.getElementById('close-modal-btn'),
+            modalImage: document.getElementById('modal-image'),
+            modalCategory: document.getElementById('modal-category'),
+            modalDate: document.getElementById('modal-date'),
+            modalTitle: document.getElementById('modal-title'),
+            modalTags: document.getElementById('modal-tags'),
+            modalDescription: document.getElementById('modal-description'),
+            modalMeta: document.getElementById('modal-meta'),
+            modalPrimaryLink: document.getElementById('modal-primary-link'),
+            modalSourceLink: document.getElementById('modal-source-link'),
+            copyLinkBtn: document.getElementById('copy-link-btn'),
+            howToCustomizeBtn: document.getElementById('how-to-customize-btn'),
+            // Toast
+            toast: document.getElementById('toast'),
+            toastMessage: document.getElementById('toast-message')
+        };
+
+        /**
+         * Theme Management (Dark / Light Mode)
+         * Wrapped in try/catch to prevent SecurityError in sandboxed iframes
+         */
+        function initTheme() {
+            let savedTheme = null;
+            try {
+                savedTheme = localStorage.getItem('catalog-theme');
+            } catch (e) {
+                // Storage access denied in sandboxed context; fall back to system preference
+            }
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            
+            if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
+                document.documentElement.classList.add('dark');
+            } else {
+                document.documentElement.classList.remove('dark');
+            }
+        }
+
+        function toggleTheme() {
+            const isDark = document.documentElement.classList.toggle('dark');
+            try {
+                localStorage.setItem('catalog-theme', isDark ? 'dark' : 'light');
+            } catch (e) {
+                // Ignore storage write errors in restricted environments
+            }
+        }
+
+        /**
+         * Toast Notification Helper (Avoids alert())
+         */
+        let toastTimeout;
+        function showToast(message) {
+            elements.toastMessage.textContent = message;
+            elements.toast.classList.remove('translate-y-20', 'opacity-0');
+            elements.toast.classList.add('translate-y-0', 'opacity-100');
+
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                elements.toast.classList.add('translate-y-20', 'opacity-0');
+                elements.toast.classList.remove('translate-y-0', 'opacity-100');
+            }, 3000);
+        }
+
+        /**
+         * Extract Unique Categories and Render Pills
+         */
+        function renderCategories() {
+            const categories = ['All', ...new Set(CATALOG_ITEMS.map(item => item.category))];
+            
+            elements.categoryContainer.innerHTML = categories.map(category => {
+                const isSelected = state.selectedCategory === category;
+                const count = category === 'All' 
+                    ? CATALOG_ITEMS.length 
+                    : CATALOG_ITEMS.filter(i => i.category === category).length;
+
+                const activeClasses = isSelected
+                    ? 'bg-indigo-600 text-white border-indigo-600 shadow-sm shadow-indigo-500/20'
+                    : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:bg-slate-200 dark:hover:bg-slate-700';
+
+                return `
+                    <button data-category="${category}"
+                            class="category-pill shrink-0 inline-flex items-center space-x-2 px-4 py-2 rounded-full text-sm font-medium border transition-all duration-200 ${activeClasses}">
+                        <span>${category}</span>
+                        <span class="text-xs px-1.5 py-0.5 rounded-full ${isSelected ? 'bg-white/20 text-white' : 'bg-slate-200 dark:bg-slate-700 text-slate-600 dark:text-slate-400'}">
+                            ${count}
+                        </span>
+                    </button>
+                `;
+            }).join('');
+
+            // Attach click handlers
+            document.querySelectorAll('.category-pill').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    state.selectedCategory = btn.getAttribute('data-category');
+                    renderCategories();
+                    renderCatalog();
+                });
+            });
+        }
+
+        /**
+         * Filter and Sort Catalog Items
+         */
+        function getFilteredItems() {
+            const query = state.searchQuery.toLowerCase().trim();
+
+            let filtered = CATALOG_ITEMS.filter(item => {
+                // Category check
+                const matchesCategory = state.selectedCategory === 'All' || item.category === state.selectedCategory;
+                
+                // Search check
+                const matchesSearch = !query || 
+                    item.title.toLowerCase().includes(query) ||
+                    item.shortDescription.toLowerCase().includes(query) ||
+                    item.category.toLowerCase().includes(query) ||
+                    item.tags.some(tag => tag.toLowerCase().includes(query));
+
+                return matchesCategory && matchesSearch;
+            });
+
+            // Sorting
+            filtered.sort((a, b) => {
+                if (state.sortBy === 'featured') {
+                    if (a.featured === b.featured) {
+                        return new Date(b.date) - new Date(a.date);
+                    }
+                    return a.featured ? -1 : 1;
+                } else if (state.sortBy === 'newest') {
+                    return new Date(b.date) - new Date(a.date);
+                } else if (state.sortBy === 'az') {
+                    return a.title.localeCompare(b.title);
+                }
+                return 0;
+            });
+
+            return filtered;
+        }
+
+        /**
+         * Render Catalog Grid Cards
+         */
+        function renderCatalog() {
+            const items = getFilteredItems();
+            
+            // Update header badge
+            elements.itemCountBadge.textContent = `${items.length} ${items.length === 1 ? 'Item' : 'Items'}`;
+
+            // Update active filter status banner
+            const isFiltered = state.searchQuery.trim() !== '' || state.selectedCategory !== 'All';
+            if (isFiltered) {
+                elements.filterStatus.classList.remove('hidden');
+                elements.filterStatusText.textContent = `Showing ${items.length} result${items.length === 1 ? '' : 's'}${state.selectedCategory !== 'All' ? ` in "${state.selectedCategory}"` : ''}${state.searchQuery ? ` matching "${state.searchQuery}"` : ''}`;
+            } else {
+                elements.filterStatus.classList.add('hidden');
+            }
+
+            // Handle Empty State
+            if (items.length === 0) {
+                elements.grid.innerHTML = '';
+                elements.grid.classList.add('hidden');
+                elements.emptyState.classList.remove('hidden');
+                lucide.createIcons();
+                return;
+            }
+
+            elements.emptyState.classList.add('hidden');
+            elements.grid.classList.remove('hidden');
+
+            // Render Cards
+            elements.grid.innerHTML = items.map(item => {
+                const tagsHtml = item.tags.slice(0, 3).map(tag => `
+                    <span class="inline-block px-2.5 py-0.5 rounded-md text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200/70 dark:border-slate-700/70">
+                        #${tag}
+                    </span>
+                `).join('');
+
+                const featuredBadge = item.featured ? `
+                    <span class="absolute top-3 right-3 px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-500/90 text-white backdrop-blur-md shadow-sm flex items-center gap-1">
+                        <i data-lucide="star" class="w-3 h-3 fill-current"></i> Featured
+                    </span>
+                ` : '';
+
+                return `
+                    <article data-id="${item.id}" class="catalog-card group bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm hover:shadow-xl hover:shadow-indigo-500/5 hover:-translate-y-1 transition-all duration-300 flex flex-col cursor-pointer">
+                        <!-- Thumbnail Container -->
+                        <div class="relative aspect-video w-full bg-slate-100 dark:bg-slate-850 overflow-hidden">
+                            <img src="${item.thumbnail}" 
+                                 alt="${item.title}" 
+                                 loading="lazy"
+                                 onerror="this.onerror=null;this.src='https://placehold.co/800x450/334155/ffffff?text=Preview+Unavailable';"
+                                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            
+                            <!-- Category Pill Overlay -->
+                            <span class="absolute top-3 left-3 px-3 py-1 rounded-full text-xs font-semibold bg-slate-900/75 text-white backdrop-blur-md">
+                                ${item.category}
+                            </span>
+
+                            ${featuredBadge}
+                        </div>
+
+                        <!-- Card Body -->
+                        <div class="p-5 flex-grow flex flex-col">
+                            <div class="flex items-start justify-between gap-2 mb-2">
+                                <h3 class="text-lg font-bold text-slate-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors line-clamp-1">
+                                    ${item.title}
+                                </h3>
+                            </div>
+
+                            <p class="text-sm text-slate-600 dark:text-slate-400 line-clamp-2 mb-4 flex-grow leading-relaxed">
+                                ${item.shortDescription}
+                            </p>
+
+                            <!-- Tags -->
+                            <div class="flex flex-wrap gap-1.5 mb-4">
+                                ${tagsHtml}
+                            </div>
+
+                            <!-- Card Footer Actions -->
+                            <div class="pt-3.5 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between text-xs font-medium">
+                                <span class="text-slate-400 dark:text-slate-500">${item.version} &bull; ${item.license}</span>
+                                <span class="inline-flex items-center text-indigo-600 dark:text-indigo-400 font-semibold group-hover:translate-x-0.5 transition-transform">
+                                    Inspect Details
+                                    <i data-lucide="arrow-right" class="w-3.5 h-3.5 ml-1"></i>
+                                </span>
+                            </div>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+
+            // Re-initialize Lucide icons for newly injected DOM nodes
+            lucide.createIcons();
+
+            // Attach click listeners to cards
+            document.querySelectorAll('.catalog-card').forEach(card => {
+                card.addEventListener('click', () => {
+                    const id = card.getAttribute('data-id');
+                    const item = CATALOG_ITEMS.find(i => i.id === id);
+                    if (item) openModal(item);
+                });
+            });
+        }
+
+        /**
+         * Open Detail Preview Modal
+         */
+        function openModal(item) {
+            state.activeModalItem = item;
+
+            // Populate Modal Data
+            elements.modalImage.src = item.thumbnail;
+            elements.modalImage.alt = item.title;
+            elements.modalImage.onerror = function() {
+                this.onerror = null;
+                this.src = 'https://placehold.co/800x450/334155/ffffff?text=Preview+Unavailable';
+            };
+            elements.modalCategory.textContent = item.category;
+            elements.modalDate.textContent = item.date;
+            elements.modalTitle.textContent = item.title;
+
+            elements.modalTags.innerHTML = item.tags.map(tag => `
+                <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-indigo-50 dark:bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border border-indigo-100 dark:border-indigo-500/20">
+                    #${tag}
+                </span>
+            `).join('');
+
+            elements.modalDescription.innerHTML = `<p>${item.fullDescription}</p>`;
+
+            elements.modalMeta.innerHTML = `
+                <div class="bg-slate-50 dark:bg-slate-850 p-3 rounded-xl border border-slate-100 dark:border-slate-800">
+                    <span class="block text-slate-400 mb-0.5">Author</span>
+                    <span class="font-semibold text-slate-800 dark:text-slate-200">${item.author}</span>
+                </div>
+                <div class="bg-slate-50 dark:bg-slate-850 p-3 rounded-xl border border-slate-100 dark:border-slate-800">
+                    <span class="block text-slate-400 mb-0.5">Version</span>
+                    <span class="font-semibold text-slate-800 dark:text-slate-200">${item.version}</span>
+                </div>
+                <div class="bg-slate-50 dark:bg-slate-850 p-3 rounded-xl border border-slate-100 dark:border-slate-800 col-span-2 sm:col-span-1">
+                    <span class="block text-slate-400 mb-0.5">License</span>
+                    <span class="font-semibold text-slate-800 dark:text-slate-200">${item.license}</span>
+                </div>
+            `;
+
+            elements.modalPrimaryLink.href = item.demoUrl;
+            elements.modalSourceLink.href = item.sourceUrl;
+
+            // Update URL hash for deep-linking without scrolling
+            history.replaceState(null, null, `#${item.id}`);
+
+            // Show Modal with animation
+            elements.modal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+            
+            requestAnimationFrame(() => {
+                elements.modalBackdrop.classList.remove('opacity-0');
+                elements.modalPanel.classList.remove('scale-95', 'opacity-0');
+                elements.modalPanel.classList.add('scale-100', 'opacity-100');
+            });
+
+            lucide.createIcons();
+        }
+
+        /**
+         * Close Detail Preview Modal
+         */
+        function closeModal() {
+            elements.modalBackdrop.classList.add('opacity-0');
+            elements.modalPanel.classList.remove('scale-100', 'opacity-100');
+            elements.modalPanel.classList.add('scale-95', 'opacity-0');
+
+            // Clear hash
+            history.replaceState(null, null, window.location.pathname + window.location.search);
+
+            setTimeout(() => {
+                elements.modal.classList.add('hidden');
+                document.body.style.overflow = '';
+                state.activeModalItem = null;
+            }, 200);
+        }
+
+        /**
+         * Copy Share Link using execCommand fallback for iframe compatibility
+         */
+        function copyShareLink() {
+            if (!state.activeModalItem) return;
+            const shareUrl = `${window.location.origin}${window.location.pathname}#${state.activeModalItem.id}`;
+            
+            const tempInput = document.createElement('input');
+            tempInput.value = shareUrl;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            try {
+                document.execCommand('copy');
+                showToast('Direct item link copied to clipboard!');
+            } catch (err) {
+                showToast('Unable to copy link.');
+            }
+            document.body.removeChild(tempInput);
+        }
+
+        /**
+         * Reset All Filters
+         */
+        function resetFilters() {
+            state.searchQuery = '';
+            state.selectedCategory = 'All';
+            elements.searchInput.value = '';
+            elements.clearSearchBtn.classList.add('hidden');
+            renderCategories();
+            renderCatalog();
+        }
+
+        /**
+         * Event Listeners Setup
+         */
+        function initEvents() {
+            // Theme toggle
+            elements.themeToggle.addEventListener('click', toggleTheme);
+
+            // Search input
+            elements.searchInput.addEventListener('input', (e) => {
+                state.searchQuery = e.target.value;
+                if (state.searchQuery.length > 0) {
+                    elements.clearSearchBtn.classList.remove('hidden');
+                } else {
+                    elements.clearSearchBtn.classList.add('hidden');
+                }
+                renderCatalog();
+            });
+
+            // Clear search button
+            elements.clearSearchBtn.addEventListener('click', () => {
+                state.searchQuery = '';
+                elements.searchInput.value = '';
+                elements.clearSearchBtn.classList.add('hidden');
+                elements.searchInput.focus();
+                renderCatalog();
+            });
+
+            // Sort select
+            elements.sortSelect.addEventListener('change', (e) => {
+                state.sortBy = e.target.value;
+                renderCatalog();
+            });
+
+            // Reset buttons
+            elements.resetFiltersBtn.addEventListener('click', resetFilters);
+            elements.emptyResetBtn.addEventListener('click', resetFilters);
+
+            // Modal closing triggers
+            elements.closeModalBtn.addEventListener('click', closeModal);
+            elements.modalBackdrop.addEventListener('click', closeModal);
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && !elements.modal.classList.contains('hidden')) {
+                    closeModal();
+                }
+            });
+
+            // Copy link inside modal
+            elements.copyLinkBtn.addEventListener('click', copyShareLink);
+
+            // How to customize guide modal trigger
+            elements.howToCustomizeBtn.addEventListener('click', () => {
+                openModal({
+                    id: "customize-guide",
+                    title: "How to Customize & Host on GitHub Pages",
+                    category: "Documentation",
+                    date: "Quick Guide",
+                    thumbnail: "https://placehold.co/800x450/4f46e5/ffffff?text=GitHub+Pages+Setup",
+                    fullDescription: "1. Save this single file as <strong>index.html</strong> in a new GitHub repository.<br><br>2. Open the file in any text editor and locate the <strong>CATALOG_ITEMS</strong> array inside the &lt;script&gt; tag to add your own titles, image URLs, tags, and links.<br><br>3. Go to your repository's <strong>Settings &rarr; Pages</strong>, select your branch (e.g., <em>main</em>), and click Save. Your static catalog will go live within seconds!",
+                    tags: ["Setup", "GitHub Pages", "Static HTML", "JSON"],
+                    author: "Catalog Template",
+                    version: "v1.0",
+                    license: "MIT",
+                    demoUrl: "https://pages.github.com/",
+                    sourceUrl: "https://docs.github.com/en/pages"
+                });
+            });
+        }
+
+        /**
+         * Check URL Hash on Load for Deep-Linking
+         */
+        function checkInitialHash() {
+            const hash = window.location.hash.replace('#', '');
+            if (hash) {
+                const matchedItem = CATALOG_ITEMS.find(item => item.id === hash);
+                if (matchedItem) {
+                    openModal(matchedItem);
+                }
+            }
+        }
+
+        // Initialize Application
+        document.addEventListener('DOMContentLoaded', () => {
+            initTheme();
+            renderCategories();
+            renderCatalog();
+            initEvents();
+            checkInitialHash();
+            lucide.createIcons();
+        });
+    </script>
+</body>
+</html>
