@@ -3,13 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Video Archive Catalog | Instant Video Directory</title>
+    <title>Project & Resource Catalog | GitHub Pages Showcase</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts: Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <!-- Lucide Icons -->
     <script src="https://unpkg.com/lucide@latest"></script>
     <script>
@@ -21,16 +21,19 @@
                         sans: ['Inter', 'sans-serif'],
                     },
                     colors: {
-                        archive: {
-                            bg: '#04060a',
-                            panel: '#090c14',
-                            card: '#0d111b',
-                            hover: '#141a29',
-                            input: '#070910',
-                            border: '#182032',
+                        slate: {
+                            800: '#141926',
+                            850: '#0d111b',
+                            900: '#090c14',
+                            950: '#04060a',
                         }
                     }
                 }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-300 min-h-screen flex flex-col selection:bg-indigo-500 selection:text-white">
             }
         }
     </script>
@@ -41,14 +44,14 @@
             height: 8px;
         }
         ::-webkit-scrollbar-track {
-            background: #04060a;
+            background: #0d1017;
         }
         ::-webkit-scrollbar-thumb {
-            background: #1e273d;
+            background: #283147;
             border-radius: 9999px;
         }
         ::-webkit-scrollbar-thumb:hover {
-            background: #2f3d5e;
+            background: #3b4766;
         }
     </style>
 </head>
@@ -288,7 +291,7 @@
 
     <!-- Video Preview & Details Modal -->
     <div id="video-modal" class="fixed inset-0 z-50 hidden overflow-y-auto" role="dialog" aria-modal="true">
-        <div id="modal-backdrop" class="fixed inset-0 bg-black/85 backdrop-blur-sm transition-opacity opacity-0"></div>
+        <div id="modal-backdrop" class="fixed inset-0 bg-black/80 backdrop-blur-sm transition-opacity opacity-0"></div>
         <div class="flex min-h-full items-center justify-center p-4">
             <div id="modal-panel" class="relative w-full max-w-2xl rounded-2xl bg-archive-panel border border-archive-border shadow-2xl overflow-hidden transform scale-95 opacity-0 transition-all">
                 <!-- Close Button -->
@@ -370,6 +373,21 @@
 
         // Sample Video Archive Catalog Items (Customize with your own entries)
         const VIDEO_CATALOG = [
+            {
+                id: 'vid-q9mHNrmMjgE5',
+                channel: 'archive17',
+                alias: 'archive17',
+                title: 'E149 - Bella Iannice',
+                category: 'Solo / Non-BG',
+                date: '2026-12-03',
+                addedLast24h: true,
+                quality: '1080p',
+                thumbnail: 'https://m996yefd.s1q2105.com/thumbnail/GqldJgivx2/q9mHNrmMjgE5.jpg',
+                description: 'Full archive video hosted on Vidara.',
+                tags: ['Vidara', 'Archive', 'HD'],
+                watchUrl: 'https://vidara.so/e/q9mHNrmMjgE5',
+                threadUrl: 'https://vidara.so/e/q9mHNrmMjgE5'
+            },
             {
                 id: 'vid-101',
                 channel: 'archive17',
@@ -703,7 +721,7 @@
                             <img src="${video.thumbnail}"
                                  alt="${video.title}"
                                  loading="lazy"
-                                 onerror="this.onerror=null;this.src='https://placehold.co/640x360/090c14/94a3b8?text=Thumbnail+Unavailable';"
+                                 onerror="this.onerror=null;this.src='https://placehold.co/640x360/1e293b/94a3b8?text=Thumbnail+Unavailable';"
                                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
                             
                             <!-- Top Overlays -->
