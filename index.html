@@ -292,34 +292,34 @@
         // Video Archive Catalog Items (Add new videos via add_vidara_video.py or directly below)
         const VIDEO_CATALOG = [
             {
-                id: 'vid-YugsOb76UbaN',
+                id: 'vid-C7bJprSCVLe5',
                 channel: 'GirlsDoPorn',
                 alias: 'GirlsDoPorn',
-                title: 'GirlsDoPorn - E275 - Casey Byrd',
+                title: 'GirlsDoPorn - E346 - Camilla Leon',
                 category: 'Archive',
                 date: '2026-12-04',
                 addedLast24h: true,
-                quality: '1080p',
-                thumbnail: 'https://m996yefd.s1q2105.com/thumbnails/YugsOb76UbaN_1794477240.jpg',
+                duration: '',
+                thumbnail: 'https://m996yefd.s1q2105.com/thumbnail/Jpkmf7MOGz/C7bJprSCVLe5.jpg',
                 description: 'Full archive video hosted on Vidara.',
                 tags: ['Vidara', 'Archive', 'HD'],
-                watchUrl: 'https://vidara.so/e/YugsOb76UbaN',
-                threadUrl: 'https://vidara.so/e/YugsOb76UbaN'
+                watchUrl: 'https://vidara.so/e/C7bJprSCVLe5',
+                threadUrl: 'https://vidara.so/e/C7bJprSCVLe5'
             },
             {
-                id: 'vid-W2votZL1ETSa',
+                id: 'vid-zA1IJYDjJYEk',
                 channel: 'GirlsDoPorn',
                 alias: 'GirlsDoPorn',
-                title: 'GirlsDoPorn - E391 - Cat Wilkins',
+                title: 'GirlsDoPorn - E259 - Nathalie Goudy',
                 category: 'Archive',
                 date: '2026-12-04',
                 addedLast24h: true,
-                quality: '1080p',
-                thumbnail: 'https://m996yefd.s1q2105.com/thumbnail/MwxzLqDFvI/W2votZL1ETSa.jpg',
+                duration: '25:30',
+                thumbnail: 'https://m996yefd.s1q2105.com/thumbnails/zA1IJYDjJYEk_1794476444.jpg',
                 description: 'Full archive video hosted on Vidara.',
                 tags: ['Vidara', 'Archive', 'HD'],
-                watchUrl: 'https://vidara.so/e/W2votZL1ETSa',
-                threadUrl: 'https://vidara.so/e/W2votZL1ETSa'
+                watchUrl: 'https://vidara.so/e/zA1IJYDjJYEk',
+                threadUrl: 'https://vidara.so/e/zA1IJYDjJYEk'
             },
             {
                 id: 'vid-C7bJprSCVLe5',
@@ -329,7 +329,7 @@
                 category: 'Archive',
                 date: '2026-12-04',
                 addedLast24h: true,
-                quality: '1080p',
+                duration: '42:15',
                 thumbnail: 'https://m996yefd.s1q2105.com/thumbnail/Jpkmf7MOGz/C7bJprSCVLe5.jpg',
                 description: 'Full archive video hosted on Vidara.',
                 tags: ['Vidara', 'Archive', 'HD'],
@@ -533,6 +533,10 @@
             }
 
             el.videoGrid.innerHTML = filtered.map(video => {
+                const videoTime = video.duration || video.quality || '';
+                const timeBadgeHtml = videoTime
+                    ? `<span class="px-2 py-0.5 rounded bg-black/80 text-amber-400 text-[11px] font-bold">${videoTime}</span>`
+                    : '';
                 const newBadge = video.addedLast24h
                     ? `<span class="px-2 py-0.5 rounded bg-amber-500 text-slate-950 text-[10px] font-extrabold uppercase">NEW 24H</span>`
                     : '';
@@ -557,7 +561,7 @@
                                 </div>
                             </div>
                             <div class="flex items-center gap-2 shrink-0 self-end sm:self-center">
-                                <span class="px-2 py-1 rounded bg-archive-input border border-archive-border text-[11px] font-semibold text-slate-400">${video.quality}</span>
+                                ${videoTime ? `<span class="px-2 py-1 rounded bg-archive-input border border-archive-border text-[11px] font-semibold text-amber-400">${videoTime}</span>` : ''}
                                 <span class="px-3 py-1.5 rounded-lg bg-blue-600/20 text-blue-400 text-xs font-bold group-hover:bg-blue-600 group-hover:text-white transition-colors">
                                     Watch
                                 </span>
@@ -581,10 +585,8 @@
                                 ${newBadge}
                             </div>
 
-                            <!-- Bottom Right Quality Badge -->
-                            <span class="absolute bottom-2.5 right-2.5 px-2 py-0.5 rounded bg-black/80 text-amber-400 text-[11px] font-bold">
-                                ${video.quality}
-                            </span>
+                            <!-- Bottom Right Video Time Badge -->
+                            ${videoTime ? `<span class="absolute bottom-2.5 right-2.5 px-2 py-0.5 rounded bg-black/80 text-amber-400 text-[11px] font-bold">${videoTime}</span>` : ''}
                         </div>
 
                         <!-- Card Content -->
