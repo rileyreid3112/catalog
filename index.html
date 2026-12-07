@@ -292,6 +292,21 @@
         // Video Archive Catalog Items (Add new videos via add_vidara_video.py or directly below)
         const VIDEO_CATALOG = [
             {
+                id: 'vid-VCeoJSgJKFyvH',
+                channel: 'Facial Abuse - Latina Abuse',
+                alias: 'Facial Abuse - Latina Abuse',
+                title: 'Facial Abuse - Trash Canned',
+                category: 'Archive',
+                date: '2026-12-07',
+                addedLast24h: true,
+                duration: '53:16',
+                thumbnail: 'https://m696yefd.s1q2105.com/thumbnail/N0nWayDRVW/VCeoJSgJKFyvH.jpg',
+                description: 'Full archive video hosted on Vidara.',
+                tags: ['Vidara', 'Archive', 'HD'],
+                watchUrl: 'https://vidara.so/e/VCeoJSgJKFyvH',
+                threadUrl: 'https://vidara.so/e/VCeoJSgJKFyvH'
+            },
+            {
                 id: 'vid-hs4pZDtFy4X2o',
                 channel: 'Facial Abuse - Latina Abuse',
                 alias: 'Facial Abuse - Latina Abuse',
@@ -9128,8 +9143,8 @@
             }
         ];
 
-        // Directory State
-        const state = {
+       // Directory State
+       const state = {
             searchQuery: '',
             sidebarSearch: '',
             selectedChannel: 'ALL',
@@ -9246,11 +9261,46 @@
 
             document.querySelectorAll('.channel-item').forEach(btn => {
                 btn.addEventListener('click', () => {
-                    state.selectedChannel = btn.getAttribute('data-channel');
-                    renderSidebar();
-                    renderVideos();
+                    selectChannel(btn.getAttribute('data-channel'));
                 });
             });
+        }
+
+        /**
+         * Select a Channel and Sync URL Hash (#channel=...)
+         */
+        function selectChannel(channelName, updateUrl = true) {
+            state.selectedChannel = channelName || 'ALL';
+            if (updateUrl) {
+                if (state.selectedChannel === 'ALL') {
+                    if (window.location.hash) {
+                        history.replaceState(null, '', window.location.pathname + window.location.search);
+                    }
+                } else {
+                    const encoded = encodeURIComponent(state.selectedChannel);
+                    history.replaceState(null, '', `#channel=${encoded}`);
+                }
+            }
+            renderSidebar();
+            renderVideos();
+        }
+
+        /**
+         * Read Channel from URL Hash on Page Load or Back/Forward Navigation
+         */
+        function applyChannelFromHash() {
+            const hash = window.location.hash || '';
+            const match = hash.match(/^#channel=(.+)$/i);
+            if (match) {
+                const requested = decodeURIComponent(match[1]).trim();
+                const exists = VIDEO_CATALOG.some(v => v.channel.toLowerCase() === requested.toLowerCase());
+                if (exists) {
+                    const exactChannel = VIDEO_CATALOG.find(v => v.channel.toLowerCase() === requested.toLowerCase()).channel;
+                    selectChannel(exactChannel, false);
+                    return;
+                }
+            }
+            selectChannel('ALL', false);
         }
 
         /**
@@ -9324,9 +9374,6 @@
 
             el.videoGrid.innerHTML = filtered.map(video => {
                 const videoTime = video.duration || video.quality || '';
-                const timeBadgeHtml = videoTime
-                    ? `<span class="px-2 py-0.5 rounded bg-black/80 text-amber-400 text-[11px] font-bold">${videoTime}</span>`
-                    : '';
                 const newBadge = video.addedLast24h
                     ? `<span class="px-2 py-0.5 rounded bg-amber-500 text-slate-950 text-[10px] font-extrabold uppercase">NEW 24H</span>`
                     : '';
@@ -9340,7 +9387,7 @@
                                 </div>
                                 <div class="min-w-0">
                                     <div class="flex flex-wrap items-center gap-2 mb-1">
-                                        <span class="text-xs font-bold text-amber-400">${video.channel}</span>
+                                        <span data-channel-link="${video.channel}" class="card-channel-link text-xs font-bold text-amber-400 hover:underline">${video.channel}</span>
                                         <span class="text-[11px] text-slate-500">&bull;</span>
                                         <span class="text-[11px] text-slate-400">${video.date}</span>
                                         ${newBadge}
@@ -9382,7 +9429,7 @@
                         <!-- Card Content -->
                         <div class="p-3.5 flex-grow flex flex-col">
                             <div class="flex items-center justify-between text-[11px] mb-1.5">
-                                <span class="font-bold text-amber-400 truncate">${video.channel}</span>
+                                <span data-channel-link="${video.channel}" class="card-channel-link font-bold text-amber-400 hover:underline truncate">${video.channel}</span>
                                 <span class="text-slate-400 shrink-0">${video.date}</span>
                             </div>
 
@@ -9403,6 +9450,17 @@
                     </a>
                 `;
             }).join('');
+
+            // Allow clicking the channel name inside a video card to filter to that channel URL
+            document.querySelectorAll('.card-channel-link').forEach(linkEl => {
+                linkEl.addEventListener('click', e => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    const ch = linkEl.getAttribute('data-channel-link');
+                    selectChannel(ch);
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                });
+            });
 
             lucide.createIcons();
         }
@@ -9488,10 +9546,11 @@
             });
 
             el.sidebarAllBtn.addEventListener('click', () => {
-                state.selectedChannel = 'ALL';
-                renderSidebar();
-                renderVideos();
+                selectChannel('ALL');
             });
+
+            // Listen for browser hash changes (Back/Forward buttons or manual hash edits)
+            window.addEventListener('hashchange', applyChannelFromHash);
 
             // Filter tabs
             document.querySelectorAll('.filter-tab').forEach(tab => {
@@ -9542,8 +9601,7 @@
         document.addEventListener('DOMContentLoaded', () => {
             initTheme();
             updateCounters();
-            renderSidebar();
-            renderVideos();
+            applyChannelFromHash();
             initEvents();
             lucide.createIcons();
         });
